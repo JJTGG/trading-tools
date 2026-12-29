@@ -4,6 +4,12 @@ Trading Tools is a trading decision-support workspace built to help traders move
 
 It is not a broker, exchange, signal-selling service, or trade execution platform. The product is focused on the work that happens around a trade: researching markets, calculating risk, planning positions, recording decisions, and eventually reviewing what happened.
 
+[Open Trading Tools](https://trading-tools-xi.vercel.app/)
+
+![Trading Tools public homepage](docs/portfolio/trading-tools-public-2026-12-29.jpg)
+
+*Actual public homepage captured December 29, 2026; displayed prices and the illustrative trade context are a dated snapshot, not actionable market data or investment advice.*
+
 ## Product Direction
 
 The core workflow is:
@@ -33,7 +39,7 @@ Additional tools are intentionally kept visible as planned work rather than pres
 
 The market area provides:
 
-- Live market prices
+- Market price display backed by external data sources (availability and timeliness depend on provider and configuration)
 - Crypto, stock, and forex market categories
 - Market search
 - Market detail views
@@ -46,6 +52,21 @@ The market area provides:
 The workspace is the foundation for connecting individual tools into a persistent trading workflow.
 
 The application also includes account authentication, onboarding, preferences, settings, and user-specific workspace functionality backed by Supabase.
+
+## Implementation and verification
+
+The current source includes calculator pages, market API clients, shared trade context, trade-setup and watchlist modules, authentication and workspace data paths. Their presence does not establish that every data provider, persisted workflow or calculation has been validated end-to-end.
+
+```mermaid
+flowchart LR
+    M[Market context] --> T[Trading calculations]
+    T --> P[Trade planning]
+    P --> W[Workspace and records]
+    W --> R[Review direction]
+    A[Supabase authentication and data] --> W
+```
+
+The public homepage loaded during this review. The [GitHub Pages workflow at 00b3c81](https://github.com/JJTGG/trading-tools/actions/runs/37317158056) succeeded, but it built using Jekyll; it does not establish a passing Vite build or Vercel deployment at that commit. Current market data accuracy and authenticated flows were not independently verified. Treat the upcoming MVP scope and new provider integrations as development work.
 
 ## Architecture
 
